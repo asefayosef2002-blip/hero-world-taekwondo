@@ -1,0 +1,200 @@
+/* ጠቅላላ ማስተካከያ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(0, 0, 0, 0.85);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ff2e2e; /* ቀይ የኃይል ቀለም */
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #ff2e2e;
+}
+
+.btn-nav {
+    background-color: #ff2e2e;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-nav:hover {
+    background-color: #cc0000;
+    color: white !important;
+}
+
+/* Hero Section (Background ፎቶው እዚህ ነው የሚገባው) */
+.hero {
+    height: 100vh;
+    /* ፎቶህ ላይ ጽሑፉ በደንብ እንዲታይ ትንሽ ጠቆር ያለ ሽፋን (gradient) ጨምሬበታለሁ */
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)),
+                url('hero-bg.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff2e2e;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #e0e0e0;
+}
+
+/* በተኖች */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: #ff2e2e;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #cc0000;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: black;
+}
+
+/* Programs Section */
+.programs, .about, .contact {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.programs h2, .about h2, .contact h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #ff2e2e;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    border-top: 4px solid #ff2e2e;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+/* About Section */
+.about {
+    background-color: #141414;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 18px;
+    color: #cccccc;
+}
+
+/* Contact Form */
+.contact-form {
+    max-width: 450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form select {
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    background-color: #1a1a1a;
+    color: white;
+    font-size: 16px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #050505;
+    color: #777;
+    font-size: 14px;
+}

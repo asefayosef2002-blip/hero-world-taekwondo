@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERO WORLD TAEKWONDO &amp; FITNESS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero" style="background-image: url('hero-bg.jpg');">
+        <nav class="navbar">
+            <div class="logo">HERO WORLD</div>
+            <ul class="nav-links">
+                <li><a href="#programs">ስልጠናዎች</a></li>
+                <li><a href="#register">ምዝገባ</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1>HERO WORLD TAEKWONDO &amp; FITNESS</h1>
+            <p>ጥንካሬ፣ ዲሲፕሊን እና ጤናማ ሕይወት በአንድ ቦታ።</p>
+            <a href="#register" class="btn-primary">አሁን ይመዝገቡ</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="programs" class="programs">
+            <h2>የምንሰጣቸው ስልጠናዎች</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🥋 ቴኳንዶ (Taekwondo)</h3>
+                    <p>ለልጆች እና ለአዋቂዎች የሚሆን የራስ መከላከያ፣ ትኩረት እና የቀበሮ/ቀበቶ ደረጃ ስልጠና።</p>
+                </div>
+                <div class="card">
+                    <h3>🏋️ ፊትነስ እና ጂም (Fitness &amp; Gym)</h3>
+                    <p>የክብደት ማስተካከያ፣ የጡንቻ ግንባታ እና ዘመናዊ የአካል ብቃት ስልጠና።</p>
+                </div>
+                <div class="card">
+                    <h3>🔥 ኮምቦ ፕሮግራም</h3>
+                    <p>ቴኳንዶን እና ፊትነስን በማጣመር ሙሉ የአካል እና የአእምሮ ብቃት።</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="register-section">
+            <h2>የአባልነት ምዝገባ</h2>
+            <form id="registerForm">
+                <input type="text" id="full_name" placeholder="ሙሉ ስም" required>
+                <input type="tel" id="phone" placeholder="ስልክ ቁጥር" required>
+                <select id="program" required>
+                    <option value="">ፕሮግራም ይምረጡ</option>
+                    <option value="taekwondo">ቴኳንዶ ስልጠና</option>
+                    <option value="fitness">ፊትነስ እና ጂም</option>
+                    <option value="both">ሁለቱንም (Combo)</option>
+                </select>
+                <button type="submit" class="btn-primary">ተመዝገብ</button>
+            </form>
+            <p id="formStatus"></p>
+        </section>
+    </main>
+
+    <script>
+    const form = document.getElementById("registerForm");
+    const statusEl = document.getElementById("formStatus");
+
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                full_name: document.getElementById("full_name").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                program: document.getElementById("program").value
+            };
+
+            statusEl.textContent = "እየተላከ ነው...";
+
+            try {
+                const res = await fetch("http://localhost:3000/api/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    statusEl.textContent = data.error || "ምዝገባው አልተሳካም።";
+                    return;
+                }
+
+                statusEl.textContent = data.message || "በተሳካ ሁኔታ ተመዝግበዋል!";
+                form.reset();
+            } catch (err) {
+                statusEl.textContent = "ከሰርቨሩ ጋር መገናኘት አልተቻለም። node server.js እየሠራ መሆኑን ያረጋግጡ።";
+            }
+        });
+    }
+    </script>
+</body>
+</html>
